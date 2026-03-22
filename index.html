@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nasza Miłość</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f1f1;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://mistralaiblackforestprod.blob.core.windows.net/images/blackforest/db0d/3993/-4d4/d-48b4-9cbb-7166136dad36/image.jpg?se=2026-03-22T02%3A55%3A24Z&sp=r&sv=2026-02-06&sr=b&skoid=0c825961-8b13-4c3f-94c2-848b13b71a98&sktid=4fbc1168-2984-4d17-af19-ac5138c2378e&skt=2026-03-22T01%3A55%3A24Z&ske=2026-03-22T02%3A55%3A24Z&sks=b&skv=2026-02-06&sig=JoEvW/Y3yLr2ii92YWy1N%2BIhXrJfvO3XKlaTpp/TPng%3D');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .days-counter {
+            font-size: 2em;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .quiz, .reasons, .dreams, .cats, .quotes {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+        .quiz-item {
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 4px solid #ff6b6b;
+            background-color: #fff9f9;
+        }
+        .quiz-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .quiz-option {
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .quiz-option:hover {
+            background: #e0e0e0;
+        }
+        .quiz-option.correct {
+            background: #81c784;
+        }
+        .quiz-option.wrong {
+            background: #ef9a9a;
+        }
+        .quiz-option.selected {
+            background: #bbdefb;
+        }
+        .text-answer {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .check-button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .check-button:hover {
+            background: #ff5252;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .correct-feedback {
+            color: #2e7d32;
+        }
+        .wrong-feedback {
+            color: #c62828;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: white;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .heart {
+            position: absolute;
+            color: #e74c3c;
+            font-size: 20px;
+            z-index: 0;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% {
+                top: -20px;
+                transform: rotate(0deg);
+            }
+            100% {
+                top: 105vh;
+                transform: rotate(360deg);
+            }
+        }
+        .reason-item, .dream-item, .cat-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+        .quotes h2 {
+            text-align: center;
+            color: #d32f2f;
+        }
+        .quote-item {
+            margin: 15px 0;
+            padding: 15px;
+            border-left: 4px solid #d32f2f;
+            background-color: #fff8f8;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        .quote-text {
+            margin-bottom: 5px;
+        }
+        .quote-author {
+            font-weight: bold;
+            font-style: normal;
+            color: #d32f2f;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div id="hearts-container"></div>
+
+    <header>
+        <h1>Nasza Miłość</h1>
+        <div class="days-counter" id="daysCounter"></div>
+    </header>
+
+    <div class="container">
+        <section class="quotes">
+            <h2>Romantyczne Cytaty</h2>
+            <div class="quote-item">
+                <div class="quote-text">"Miłość to nie patrzenie na siebie, ale patrzenie razem w tym samym kierunku."</div>
+                <div class="quote-author">— Antoine de Saint-Exupéry</div>
+            </div>
+            <div class="quote-item">
+                <div class="quote-text">"Najpiękniejsza rzecz, jaką możemy doświadczyć, to tajemnica. Jest ona źródłem wszelkiej prawdziwej sztuki i nauki."</div>
+                <div class="quote-author">— Albert Einstein</div>
+            </div>
+            <div class="quote-item">
+                <div class="quote-text">"Kocham cię nie dla tego, kim jesteś, ale dla tego, kim jestem, kiedy jestem z Tobą."</div>
+                <div class="quote-author">— Roy Croft</div>
+            </div>
+            <div class="quote-item">
+                <div class="quote-text">"Najlepsze i najpiękniejsze rzeczy na świecie nie można zobaczyć ani dotknąć. Trzeba je poczuć sercem."</div>
+                <div class="quote-author">— Helen Keller</div>
+            </div>
+            <div class="quote-item">
+                <div class="quote-text">"Miłość to jedyna rzecz, która się mnoży, gdy się ją dzieli."</div>
+                <div class="quote-author">— Albert Schweitzer</div>
+            </div>
+            <div class="quote-item">
+                <div class="quote-text">"Najważniejsze jest niewidoczne dla oczu."</div>
+                <div class="quote-author">— Antoine de Saint-Exupéry</div>
+            </div>
+            <div class="quote-item">
+                <div class="quote-text">"Miłość to jedyna siła zdolna przekształcić wroga w przyjaciela."</div>
+                <div class="quote-author">— Martin Luther King Jr.</div>
+            </div>
+            <div class="quote-item">
+                <div class="quote-text">"Kocham Cię nie za to, kim jesteś, ale za to, kim jestem, kiedy jestem z Tobą."</div>
+                <div class="quote-author">— Elizabeth Barrett Browning</div>
+            </div>
+            <div class="quote-item">
+                <div class="quote-text">"Miłość to nie słowa, to czyny."</div>
+                <div class="quote-author">— Przysłowie</div>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/0c544a2b-0c9b-46a4-bbfd-01bcbcce3e92?sv=2025-01-05&st=2026-03-22T01%3A55%3A10Z&se=2026-03-22T02%3A55%3A10Z&sr=b&sp=r&sig=LF0WppAYBSjoOOWZM36sKZnp6zQHy0z30f4STtRGevo%3D" alt="Zdjęcie 1">
+            <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/d2c46a5d-43b4-4d33-b990-1465e834fb2c?sv=2025-01-05&st=2026-03-22T01%3A55%3A10Z&se=2026-03-22T02%3A55%3A10Z&sr=b&sp=r&sig=k8WgplRipG8FcboL99SMjilMJrCqkd7fnxu4T1on6pI%3D" alt="Zdjęcie 2">
+            <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/eccc5e77-f374-4423-a58e-fa13c106e37d?sv=2025-01-05&st=2026-03-22T01%3A55%3A10Z&se=2026-03-22T02%3A55%3A10Z&sr=b&sp=r&sig=tjzaMZ4Zkds304QYjeZgk1hsvtV%2FseAzJgkNLIdYRYI%3D" alt="Zdjęcie 3">
+            <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/c5f5d314-f87f-474b-8b83-de7b7d3b7265?sv=2025-01-05&st=2026-03-22T01%3A55%3A10Z&se=2026-03-22T02%3A55%3A10Z&sr=b&sp=r&sig=5jRXPBCUNptUpTrgUMFd4lS7lH7fUcH47HP%2BTz5KhYY%3D" alt="Zdjęcie 4">
+            <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/74c06da1-4dc2-4ac2-ade2-53b35a45f6e2?sv=2025-01-05&st=2026-03-22T01%3A55%3A10Z&se=2026-03-22T02%3A55%3A10Z&sr=b&sp=r&sig=KgweeUarxt7F0oOvPtCkWXxHpIEAeSv48N0rUecMJoE%3D" alt="Zdjęcie 5">
+            <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/d20b5664-ca1f-4871-bdf2-b636c77385a4?sv=2025-01-05&st=2026-03-22T01%3A55%3A10Z&se=2026-03-22T02%3A55%3A10Z&sr=b&sp=r&sig=o9uE%2BsEjkVqERRoWV%2BQKtr5eKga0b%2BiH54FJqNN%2FVZs%3D" alt="Zdjęcie 6">
+            <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/0a42fc5c-315b-46a2-979c-d9edea549eb6?sv=2025-01-05&st=2026-03-22T01%3A55%3A10Z&se=2026-03-22T02%3A55%3A10Z&sr=b&sp=r&sig=Y7ZTMcfA%2BdRpvdvrYujJtmw3caRV2gXvzS7rZKxr5cA%3D" alt="Zdjęcie 7">
+            <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/c713e3a7-fe8a-4866-aa66-a0ba7ae82836?sv=2025-01-05&st=2026-03-22T01%3A55%3A10Z&se=2026-03-22T02%3A55%3A10Z&sr=b&sp=r&sig=vB7%2Fd9U1d0S%2FwNuIh%2BVZc0stXwunGorme46zpq%2Br31M%3D" alt="Zdjęcie 8">
+        </section>
+
+        <section class="quiz">
+            <h2><img src="https://mistralaiblackforestprod.blob.core.windows.net/images/blackforest/9cac/776e/-78d/2-4026-be95-81aabe72f49e/image.jpg?se=2026-03-22T02%3A55%3A21Z&sp=r&sv=2026-02-06&sr=b&skoid=0c825961-8b13-4c3f-94c2-848b13b71a98&sktid=4fbc1168-2984-4d17-af19-ac5138c2378e&skt=2026-03-22T01%3A55%3A21Z&ske=2026-03-22T02%3A55%3A21Z&sks=b&skv=2026-02-06&sig=Ol0/XqmeYtl9sODijrXNGbXP3py%2BBaPbrMi%2B2sP9JAc%3D" alt="Quiz Icon" style="width: 30px; height: 30px;"> Quiz o Nas</h2>
+
+            <div class="quiz-item">
+                <div class="quiz-question">Data naszego związku?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, '17.02.2024')">17.02.2024</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, '27.02.2024')">27.02.2024</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, '17.05.2024')">17.05.2024</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, '27.05.2024')">27.05.2024</div>
+                </div>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">Mój ulubiony kolor?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, 'niebieski')">Niebieski</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, 'czerwony')">Czerwony</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, 'zielony')">Zielony</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, 'czarny')">Czarny</div>
+                </div>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">Gdzie chodziliśmy na zachody słońca? (Wpisz dwie poprawne odpowiedzi oddzielone przecinkiem)</div>
+                <input type="text" class="text-answer" id="sunsetAnswer" placeholder="np. pod A1, na górkę">
+                <button class="check-button" onclick="checkSunsetAnswer()">Sprawdź</button>
+                <div class="feedback" id="sunsetFeedback"></div>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">W co gramy? (Wybierz dwie odpowiedzi)</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="toggleSelect(this)">Fortnite</div>
+                    <div class="quiz-option" onclick="toggleSelect(this)">Roblox</div>
+                    <div class="quiz-option" onclick="toggleSelect(this)">Minecraft</div>
+                </div>
+                <button class="check-button" onclick="checkGamesAnswer()">Sprawdź</button>
+                <div class="feedback" id="gamesFeedback"></div>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">Co trenowałem?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, 'piłkę ręczną')">Piłkę ręczną</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, 'piłkę nożną')">Piłkę nożną</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, 'koszykówkę')">Koszykówkę</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, 'mma')">MMA</div>
+                </div>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">Kiedy mam urodziny?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, '24.06')">24.06</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, '26.06')">26.06</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, '22.06')">22.06</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, '28.06')">28.06</div>
+                </div>
+            </div>
+
+            <div class="quiz-item">
+                <div class="quiz-question">Gdzie chcę polecieć na wakacje?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, 'Cypr')">Cypr</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, 'Turcja')">Turcja</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, 'Egipt')">Egipt</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, 'Włochy')">Włochy</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reasons">
+            <h2>Dlaczego Cię kocham</h2>
+            <div class="reason-item">Kocham Cię bo wspierasz mnie zawsze</div>
+            <div class="reason-item">Kocham Cię bo mogę na Ciebie liczyć</div>
+            <div class="reason-item">Kocham Cię bo jesteś dla mnie najważniejsza</div>
+            <div class="reason-item">Kocham Cię bo mnie nie oceniasz</div>
+            <div class="reason-item">Kocham Cię bo pomagasz mi zawsze gdy tego potrzebuję</div>
+            <div class="reason-item">Kocham Cię bo mogę Ci się wygadać</div>
+            <div class="reason-item">Kocham Cię bo zawsze przy mnie byłaś</div>
+            <div class="reason-item">Każdy dzień z Tobą to nowa przygoda, pełna uśmiechów i małych szczęśliwych chwil.</div>
+            <div class="reason-item">Twoje spojrzenie potrafi rozjaśnić nawet najciemniejsze dni, a Twój śmiech jest moją ulubioną melodią.</div>
+            <div class="reason-item">Nie ważne, gdzie jesteśmy — ważne, że jesteśmy razem.</div>
+            <div class="reason-item">Jesteś moim spokojem, moją motywacją i moim największym szczęściem.</div>
+        </section>
+
+        <section class="dreams">
+            <h2><img src="https://mistralaiblackforestprod.blob.core.windows.net/images/blackforest/628a/0322/-84e/5-449a-84c4-e37386a598f0/image.jpg?se=2026-03-22T02%3A55%3A24Z&sp=r&sv=2026-02-06&sr=b&skoid=0c825961-8b13-4c3f-94c2-848b13b71a98&sktid=4fbc1168-2984-4d17-af19-ac5138c2378e&skt=2026-03-22T01%3A55%3A24Z&ske=2026-03-22T02%3A55%3A24Z&sks=b&skv=2026-02-06&sig=J0We3x243uHum4yKdjQV/x4JJBPeTSlHpqp/Y5sHSYQ%3D" alt="Dreams Icon" style="width: 30px; height: 30px;"> Nasze Marzenia</h2>
+            <div class="dream-item">Pojechać na koncert Taco Hemingwaya</div>
+            <div class="dream-item">Polecieć na Cypr bo jest dużo kotków</div>
+            <div class="dream-item">Mieć milion kotków</div>
+        </section>
+
+        <section class="cats">
+            <h2>Nasze Kotki</h2>
+            <div class="gallery">
+                <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/c2850244-20af-4b1b-91e4-666d38596746?sv=2025-01-05&st=2026-03-22T01%3A57%3A10Z&se=2026-03-22T02%3A57%3A10Z&sr=b&sp=r&sig=V18Rpqg53ShSEPOplIrfHMki1ON%2FUMgkVOL0wEtO1YE%3D" alt="Kotek 1">
+                <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/d94043d1-251a-471c-a8a8-3ddddef32181?sv=2025-01-05&st=2026-03-22T01%3A57%3A10Z&se=2026-03-22T02%3A57%3A10Z&sr=b&sp=r&sig=CNWuhDUzNI9ZPTnR%2Fvh3a14uSpySzIxYVoBcWtowHNM%3D" alt="Kotek 2">
+                <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/2bf082d6-dfb4-480f-8a50-16ea57a8c893?sv=2025-01-05&st=2026-03-22T01%3A57%3A10Z&se=2026-03-22T02%3A57%3A10Z&sr=b&sp=r&sig=PzZnGySM136xVTp8DtE9MKOF11getJuQiWxuWRZB%2BoQ%3D" alt="Kotek 3">
+                <img src="https://mistralaichatupprodswe.blob.core.windows.net/chat-images/24/2a/5b/242a5bab-22e5-486f-99a5-fb7f707319de/58002940-8e7e-46a2-8dbe-0e81fd83179a/6ca1c238-e7cd-4da2-a99d-d6074b9d3dcd?sv=2025-01-05&st=2026-03-22T01%3A57%3A10Z&se=2026-03-22T02%3A57%3A10Z&sr=b&sp=r&sig=r2WDqnKnSnSSB%2FF794fbMKGhTuE%2BjG9oQoV8UWFvSPE%3D" alt="Kotek 4">
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Z miłością, Kacper</p>
+    </footer>
+
+    <script>
+        function updateDaysCounter() {
+            const startDate = new Date('2024-02-17');
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('daysCounter').textContent = `Jesteśmy razem już ${diffDays} dni!`;
+        }
+
+        function checkAnswer(element, correctAnswer) {
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(option => {
+                option.classList.remove('correct', 'wrong');
+            });
+
+            if (element.textContent.trim() === correctAnswer) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+            }
+        }
+
+        function toggleSelect(element) {
+            element.classList.toggle('selected');
+        }
+
+        function checkGamesAnswer() {
+            const selectedOptions = document.querySelectorAll('.quiz-option.selected');
+            const feedbackElement = document.getElementById('gamesFeedback');
+            const correctAnswers = ['Fortnite', 'Roblox'];
+
+            if (selectedOptions.length !== 2) {
+                feedbackElement.textContent = 'Wybierz dokładnie dwie odpowiedzi!';
+                feedbackElement.className = 'feedback wrong-feedback';
+                return;
+            }
+
+            const selectedGames = Array.from(selectedOptions).map(option => option.textContent.trim());
+            const isCorrect = correctAnswers.every(answer => selectedGames.includes(answer));
+
+            selectedOptions.forEach(option => {
+                option.classList.remove('correct', 'wrong');
+            });
+
+            if (isCorrect) {
+                selectedOptions.forEach(option => {
+                    option.classList.add('correct');
+                });
+                feedbackElement.textContent = 'Dobrze!';
+                feedbackElement.className = 'feedback correct-feedback';
+            } else {
+                selectedOptions.forEach(option => {
+                    option.classList.add('wrong');
+                });
+                feedbackElement.textContent = 'Spróbuj jeszcze raz!';
+                feedbackElement.className = 'feedback wrong-feedback';
+            }
+        }
+
+        function checkSunsetAnswer() {
+            const userAnswer = document.getElementById('sunsetAnswer').value.trim().toLowerCase();
+            const feedbackElement = document.getElementById('sunsetFeedback');
+            const correctAnswers = ['pod a1', 'na górkę'];
+
+            const userAnswers = userAnswer.split(',').map(answer => answer.trim());
+
+            const isCorrect = correctAnswers.every(answer => userAnswers.includes(answer)) && userAnswers.length === correctAnswers.length;
+
+            if (isCorrect) {
+                feedbackElement.textContent = 'Dobrze!';
+                feedbackElement.className = 'feedback correct-feedback';
+            } else {
+                feedbackElement.textContent = 'Spróbuj jeszcze raz!';
+                feedbackElement.className = 'feedback wrong-feedback';
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '♥';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            document.getElementById('hearts-container').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        window.onload = updateDaysCounter;
+    </script>
+</body>
+</html>
